@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="cafe.css">
+    <title>Moaaz Cafe</title>
+</head>
+<body>
+    <div class="parent">
+        <header>
+            <h1>Moaaz Cafe</h1>
+            <img src="./Downloads/logo.png" alt="logo" class="logo">
+                <button onclick="menu.classList.toggle('show'); this.classList.toggle('active')"></button>
+                    <ul id="menu">
+                        <li class="m"><a href="file:///C:/Users/HP/cafe.html" class="home">Home</a></li>
+                        <li class="m1"><a href="https://www.starbucks.com" target="_blank" class="about">about</a></li>
+                        <li class="m2"><a href="https://maps.app.goo.gl/7fRz2BUjKPmuvrNB6" target="_blank" class="location">location</a></li>
+                        <li class="m3"><a href="https://www.google.com" target="_blank" class="in">log in</a></li>
+                        <li class="m4"><a href="https://www.google.com" target="_blank" class="out">log out</a></li>
+                </ul>
+        </header>
+        <article>
+            <section>
+                <div class="pagem">
+                    <a href="https://web.whatsapp.com/" class="page">My Page</a>
+                </div>
+
+                <div class="cafe">
+                    <p class="des1">This is My Cafe i hope to provid you with happy service that you like, Moaaz was with you</p>
+                    <img src="./Downloads/lateh.png" alt="My Cafe" class="my cafe">
+                </div>
+            </section>
+            <section>
+                <div class="fruit">
+                    <a href="https://www.tiktok.com/@moaazmohamedmost1?is_from_webapp=1&sender_device=pc" class="order1" target="_blank">Order now</a>
+                    <p class="des2">this is fruit juice is a perfect include mango, watermelon, orange and avocado</p>
+                    <img src="./Downloads/fruit.webp" alt="fruit juice" class="fjuice">
+                    <p class="price1">price: 29.99$</p>
+                </div>
+            </section>
+            <section>
+                <div class="lateh">
+                    <a href="https://www.tiktok.com/@moaazmohamedmost1?is_from_webapp=1&sender_device=pc" class="order2" target="_blank">Order now</a>
+                    <p class="des3">this is Cafe lateh with Milkshake and chocolate</p>
+                    <img src="./Downloads/Gemini_Generated_Image_rxsy0yrxsy0yrxsy.png" alt="lateh" class="clateh">
+                    <p class="price2">price: 10$</p>
+                </div>
+            </section>
+            <section>
+                <div class="dish">
+                    <a href="https://www.tiktok.com/@moaazmohamedmost1?is_from_webapp=1&sender_device=pc" class="order3" target="_blank">Order now</a>
+                    <p class="des4">From tartare to oysters, homemade macaroons and much more. At Café Paris, there’s a wide choice for lovers of French cuisine.</p>
+                    <img src="./Downloads/spagiti.webp" alt="spagiti" class="spagiti">
+                    <p class="price3">price: 69.99$</p>
+                </div>
+            </section>
+        </article>
+    </div>
+
+
+
+<!-- /* *****************دة جزء جافا سكريبتملناش دعوة بيه عملتوا بس عشان احاول اظبط شكل صفحة  ************************* */ -->
+
+
+
+
+<script>
+  const btn = document.querySelector('button');
+  const menu = document.querySelector('ul');
+
+  btn.onclick = function() {
+    // التبديل بين حالات الفتح والقفل للزرار والمنيو
+    btn.classList.toggle('active'); 
+    
+    if (menu.classList.contains('show')) {
+      menu.classList.remove('show');
+      menu.classList.add('closed');
+    } else {
+      menu.classList.remove('closed');
+      menu.classList.add('show');
+    }
+  };
+</script>
+</script>
+</body>
+</html>

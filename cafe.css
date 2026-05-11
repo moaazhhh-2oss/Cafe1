@@ -1,0 +1,562 @@
+/* *********************عايز اضيف الخط الرساسي ف المنيو باستخدام الBefore***************************** */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  height: 2000px;
+}
+
+header {
+  position: relative;
+  left: -7px;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: repeat(1, 1fr);
+  border: solid 3px rgb(156, 126, 102);
+  box-shadow: 18px 12px 12px 3px #ddd;
+  z-index: 999;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+header:hover {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.logo {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  transform: translate(1240px, 1px);
+}
+
+button {
+  grid-column-start: 1;
+  grid-column-end: 2;
+  grid-row-start: 1;
+  grid-row-end: 1;
+  width: 40px;
+  height: 40px;
+  position: absolute;
+  top: -10px;
+  transform: translate(11px, 18px);
+  z-index: 4;
+}
+
+button::before {
+  content: "";
+  content: "\2630";
+  font-size: 25px;
+}
+
+button.active::before {
+  animation: x 1s ease-in-out forwards;
+}
+
+h1 {
+  grid-column-start: 2;
+  grid-column-end: 4;
+  grid-row-start: 1;
+  grid-row-end: 2;
+  transform: translate(10px, 0px);
+  font-size: 34px;
+}
+
+ul {
+  display: none;
+  background-color: white;
+  color: black;
+  font-weight: bold;
+  font-size: 25px;
+  list-style: none;
+  text-decoration: none;
+  width: 400px;
+  height: 505px;
+  overflow: hidden;
+  position: absolute;
+  left: -10px;
+  top: -36px;
+  border: 3px solid rgb(139 89 50);
+  animation: list 1s ease-in-out forwards;
+  z-index: 3;
+  transform: translate(7px, 100px);
+}
+
+ul::after {
+  content: "";
+  width: 3px;
+  height: 300px;
+  transform: rotate(90deg) translate(-50%, -60%);
+  background-color: gray;
+}
+
+.show {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: space-around;
+  /* opacity: 1 !important;
+    visibility: visible !important; */
+}
+
+a {
+  text-decoration: none;
+  color: black;
+  font-weight: bold;
+}
+
+.in {
+  position: absolute;
+  border: solid 3px black;
+  border-radius: 40px;
+  padding: 8px;
+  display: inline-block;
+  width: 140px;
+  text-align: center;
+  left: -10px;
+  font-size: 25px;
+  transform: translate(5%, 100%);
+}
+
+.in:hover {
+  background-color: #ddd;
+}
+
+.out {
+  position: absolute;
+  border: solid 3px black;
+  border-radius: 40px;
+  padding: 8px;
+  display: inline-block;
+  width: 140px;
+  text-align: center;
+  background-color: black;
+  color: white;
+  left: -10px;
+  font-size: 25px;
+  transform: translate(5%, 120%);
+}
+
+ul .m {
+  transform: translate(3%, 70%);
+  color: black;
+}
+
+ul .m1 {
+  transform: translate(3%, 250%);
+  color: black;
+}
+
+ul .m2 {
+  transform: translate(3%, 400%);
+  color: black;
+}
+
+ul .m3 {
+  transform: translate(3%, 200px);
+  color: black;
+}
+
+ul .m4 {
+  transform: translate(190px, 170px);
+  color: black;
+}
+
+.home:hover {
+  color: rgb(139 89 50);
+}
+
+.about:hover {
+  color: rgb(139 89 50);
+}
+
+.location:hover {
+  color: rgb(139 89 50);
+}
+
+.out:hover {
+  color: #ddd;
+}
+
+@keyframes list {
+  from {
+    top: -36px;
+    left: -401px;
+  }
+
+  to {
+    top: -36px;
+    left: -10px;
+  }
+}
+
+button::content {
+  animation: list2 1s ease-in-out forwards;
+}
+
+/* *****************دة جزء جافا سكريبتملناش دعوة بيه عملتوا بس عشان احاول اظبط شكل صفحة  ************************* */
+
+/* كلاس الدخول (لما المنيو تظهر) */
+ul.show {
+  display: flex !important; /* عشان تضمن إنها تظهر */
+  animation: list 1s ease-in-out forwards;
+}
+
+/* كلاس الخروج (لما تضغط على الـ X والمنيو ترجع لورا) */
+ul.closed {
+  display: flex !important;
+  animation: list2 1s ease-in-out forwards;
+}
+
+/* خلي الحالة العادية للـ ul إنها مستخبية في الأول */
+ul {
+  position: absolute;
+  left: -420px; /* المكان المستخبي اللي إنت حددته في list2 */
+  display: none; /* عشان متظهرش أول ما تفتح الصفحة */
+}
+
+@keyframes list2 {
+  from {
+    top: -36px;
+    left: -10px;
+  }
+
+  to {
+    top: -36px;
+    left: -420px;
+  }
+}
+
+@keyframes x {
+  from {
+    content: "\2630";
+    transform: rotate(0deg);
+  }
+
+  to {
+    content: "\2715";
+    transform: rotate(90deg);
+  }
+}
+
+article {
+  transform: translate(0, 5px);
+}
+
+.cafe {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  background-color: #df9234;
+  height: 300px;
+  transform: translate(0px, -20px);
+}
+
+.my.cafe {
+  position: absolute;
+  grid-column-start: 7;
+  grid-column-end: 9;
+  grid-row-start: 1;
+  grid-row-end: 4;
+  display: flex;
+  justify-content: flex-end;
+  width: 400px;
+  height: 300px;
+  transform: translate(133px);
+}
+
+.des1 {
+  grid-column-start: 1;
+  grid-column-end: 4;
+  grid-row-start: 1;
+  grid-row-end: 4;
+  transform: translate(17px, 35px);
+  font-size: 28px;
+  color: black;
+}
+
+.fruit {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  background-color: #f3cea1;
+  height: 300px;
+  transform: translate(0px, 40px);
+  margin-top: 20px;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+  border-color: palevioletred;
+}
+
+.fruit:hover {
+  margin-top: 0px;
+  border-color: palevioletred;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.fjuice {
+  position: absolute;
+  grid-column-start: 6;
+  grid-column-end: 10;
+  grid-row-start: 1;
+  grid-row-end: 4;
+  display: flex;
+  justify-content: flex-end;
+  width: 600px;
+  height: 300px;
+  transform: translate(57px, 0px);
+}
+
+.des2 {
+  grid-column-start: 1;
+  grid-column-end: 4;
+  grid-row-start: 1;
+  grid-row-end: 4;
+  transform: translate(17px, 35px);
+  font-size: 28px;
+  color: green;
+}
+
+.price1 {
+  background-color: #8b000099;
+  width: 116px;
+  text-align: center;
+  padding: 4px;
+  border-radius: 10px;
+  transform: translate(341px, 238px);
+  font-size: 20px;
+}
+
+.order1 {
+  position: absolute;
+  background-color: green;
+  color: white;
+  font-weight: bold;
+  transform: translate(550px, 10px);
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 20px;
+  grid-column-start: 6;
+  grid-column-end: 10;
+  grid-row-start: 1;
+  grid-row-end: 4;
+  z-index: 4;
+  cursor: pointer;
+}
+
+.order1:hover {
+  color: #ddd;
+}
+
+.lateh {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  background-color: #f3cea1;
+  height: 300px;
+  transform: translate(0px, 60px);
+}
+
+.clateh {
+  position: absolute;
+  grid-column-start: 1;
+  grid-column-end: 4;
+  grid-row-start: 1;
+  grid-row-end: 4;
+  display: flex;
+  justify-content: flex-end;
+  width: 580px;
+  height: 300px;
+  transform: translate(1px, 0px);
+}
+
+.des3 {
+  grid-column-start: 7;
+  grid-column-end: 10;
+  grid-row-start: 1;
+  grid-row-end: 4;
+  transform: translate(110px, 35px);
+  font-size: 28px;
+  color: green;
+}
+
+.order2 {
+  position: absolute;
+  background-color: green;
+  color: white;
+  font-weight: bold;
+  transform: translate(-660px, 10px);
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 20px;
+  grid-column-start: 6;
+  grid-column-end: 10;
+  grid-row-start: 1;
+  grid-row-end: 4;
+  z-index: 4;
+  cursor: pointer;
+}
+
+.order2:hover {
+  color: #ddd;
+}
+
+.pagem {
+  position: sticky;
+  z-index: 233;
+  top: 250px;
+  left: 0px;
+  transform: translate(-60px, 10px);
+}
+
+.page {
+  display: inline-block;
+  background-color: rgb(139 89 50);
+  color: white !important;
+  font-weight: bold;
+  font-size: 20px;
+  transform: rotate(450deg);
+  padding: 10px;
+  border-radius: 10px;
+  width: 140px;
+  text-align: center;
+}
+
+.price2 {
+  background-color: #8b000099;
+  width: 116px;
+  text-align: center;
+  padding: 4px;
+  border-radius: 10px;
+  transform: translate(456px, 225px);
+  font-size: 26px;
+}
+
+.des {
+  grid-column-start: 1;
+  grid-column-end: 4;
+  grid-row-start: 1;
+  grid-row-end: 4;
+  transform: translate(17px, 35px);
+  font-size: 28px;
+  color: green;
+}
+
+.order1 {
+  position: absolute;
+  background-color: green;
+  color: white;
+  font-weight: bold;
+  transform: translate(550px, 10px);
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 20px;
+  grid-column-start: 6;
+  grid-column-end: 10;
+  grid-row-start: 1;
+  grid-row-end: 4;
+  z-index: 4;
+  cursor: pointer;
+}
+
+.dish {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  background-color: #f3cea1;
+  height: 300px;
+  transform: translate(0px, 100px);
+}
+
+.spagiti {
+  position: absolute;
+  grid-column-start: 6;
+  grid-column-end: 10;
+  grid-row-start: 1;
+  grid-row-end: 4;
+  display: flex;
+  justify-content: flex-end;
+  width: 600px;
+  height: 300px;
+  transform: translate(66px, 0px);
+}
+
+.des4 {
+  grid-column-start: 1;
+  grid-column-end: 4;
+  grid-row-start: 1;
+  grid-row-end: 4;
+  transform: translate(17px, 35px);
+  font-size: 28px;
+  color: green;
+}
+
+.price3 {
+  background-color: #8b000099;
+  width: 116px;
+  text-align: center;
+  padding: 4px;
+  border-radius: 10px;
+  transform: translate(338px, 233px);
+  font-size: 20px;
+}
+
+.order3 {
+  position: absolute;
+  background-color: green;
+  color: white;
+  font-weight: bold;
+  transform: translate(550px, 10px);
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 20px;
+  grid-column-start: 6;
+  grid-column-end: 10;
+  grid-row-start: 1;
+  grid-row-end: 4;
+  z-index: 4;
+  cursor: pointer;
+}
+
+.order3:hover {
+  color: #ddd;
+}
+
+/* موبايل */
+@media (max-width: 767px) {
+  .parent {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+  }
+}
+
+/* تابلت */
+@media (min-width: 768px) and (max-width: 991px) {
+  .parent {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+  }
+}
+
+/* لابتوب */
+@media (min-width: 992px) {
+}
